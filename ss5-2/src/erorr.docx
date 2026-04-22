@@ -1,0 +1,7 @@
+Dựa trên tiêu chuẩn của Thymeleaf, đoạn code trên có các lỗi sau:
+
+Sai Suffix (Hậu tố): Thymeleaf là công cụ xử lý các file mẫu HTML thuần túy. Việc để resolver.setSuffix(".jsp") là sai hoàn toàn vì Thymeleaf không thể đọc và biên dịch được các taglib hay cú pháp đặc thù của file .jsp. Đúng ra phải là .html.
+
+Sai Prefix (Đường dẫn): Theo quy chuẩn của cộng đồng Spring, các file JSP thường được giấu trong /WEB-INF/views/, nhưng các file mẫu Thymeleaf (Templates) nên được đặt trong thư mục /WEB-INF/templates/ để tách biệt hoàn toàn hai loại công nghệ view, tránh xung đột.
+
+Thiếu dấu gạch chéo kết thúc: Trong prefix /WEB-INF/views, thiếu dấu / ở cuối. Điều này dẫn đến việc Spring sẽ tìm file theo kiểu /WEB-INF/viewsindex.html (dính chữ) thay vì /WEB-INF/views/index.html.
